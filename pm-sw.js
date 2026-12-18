@@ -1,0 +1,5 @@
+const CACHE='pm-cache-AC46107221962AE4-fda0cf58';
+const FILES=["./index.144x144.png","./index.180x180.png","./index.512x512.png","./index.apple-touch-icon.png","./index.audio.position.worklet.js","./index.audio.worklet.js","./index.html","./index.icon.png","./index.js","./index.offline.html","./index.pck","./index.png","./index.service.worker.js","./index.wasm","./pm-icon-180.png","./pm-icon-192.png","./pm-icon-32.png","./pm-icon-512.png","./pm.webmanifest"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('pm-cache-')&&k!==CACHE).map(k=>caches.delete(k))))));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return; if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).catch(()=>caches.open(CACHE).then(c=>c.match('./index.html'))));return;} e.respondWith(fetch(e.request).catch(()=>caches.open(CACHE).then(c=>c.match(e.request))));});
