@@ -1,4 +1,4 @@
-const CACHE='pm-cache-48543846E031A2D2-d4d3a416';
+const CACHE='pm-cache-B80FC146963469B1-11240ed9';
 const FILES=["./apple-touch-icon.png","./index.144x144.png","./index.180x180.png","./index.512x512.png","./index.apple-touch-icon.png","./index.audio.position.worklet.js","./index.audio.worklet.js","./index.html","./index.icon.png","./index.js","./index.offline.html","./index.pck","./index.png","./index.service.worker.js","./index.wasm","./pm-icon-180.png","./pm-icon-192.png","./pm-icon-32.png","./pm-icon-512.png","./pm.webmanifest"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('pm-cache-')&&k!==CACHE).map(k=>caches.delete(k))))));
