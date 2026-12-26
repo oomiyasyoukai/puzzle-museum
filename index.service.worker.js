@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1798296143|4866624';
+const CACHE_VERSION = '1798297231|5378734';
 /** @type {string} */
 const CACHE_PREFIX = 'PUZZLE_MUSEUM-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
